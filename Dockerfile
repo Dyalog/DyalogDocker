@@ -9,11 +9,11 @@ RUN apt-get update && apt-get install -y curl wget unixodbc && \
 
 ## DYALOG INSTALL
 RUN if [ "$TARGETPLATFORM" = "linux/amd64" ]; then \
-        DEBFILE=`curl -o - -s https://www.dyalog.com/uploads/php/download.dyalog.com/download.php?file=docker.metafile | grep x86_64 | awk -v v="$DYALOG_RELEASE" '$0~v && /deb/ {print $3}'` ;\
+        DEBFILE=`curl -L -o - -s https://www.dyalog.com/download.php?file=docker.metafile | grep x86_64 | awk -v v="$DYALOG_RELEASE" '$0~v && /deb/ {print $3}'` ;\
     elif [ "$TARGETPLATFORM" = "linux/arm64" ]; then \
-        DEBFILE=`curl -o - -s https://www.dyalog.com/uploads/php/download.dyalog.com/download.php?file=docker.metafile | grep aarch64 | awk -v v="$DYALOG_RELEASE" '$0~v && /deb/ {print $3}'` ;\
+        DEBFILE=`curl -L -o - -s https://www.dyalog.com/download.php?file=docker.metafile | grep aarch64 | awk -v v="$DYALOG_RELEASE" '$0~v && /deb/ {print $3}'` ;\
     fi && \
-    curl -o /tmp/dyalog.deb ${DEBFILE}
+    curl -L -o /tmp/dyalog.deb ${DEBFILE}
 
 ADD rmfiles.sh /
 RUN dpkg -i --ignore-depends=libtinfo5 /tmp/dyalog.deb && /rmfiles.sh
