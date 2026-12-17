@@ -1,6 +1,6 @@
 FROM debian:trixie-slim AS installer
 
-ARG DYALOG_RELEASE=20.0
+ARG DYALOG_RELEASE=21.0
 ARG BUILDTYPE=minimal
 ARG TARGETPLATFORM
 
@@ -69,7 +69,7 @@ RUN cd /tmp && \
 FROM debian:trixie-slim
 
 ARG TARGETPLATFORM
-ENV DYALOG_RELEASE=20.0
+ENV DYALOG_RELEASE=21.0
 ENV ENABLE_CEF=0
 
 RUN apt-get update && apt-get install -y --no-install-recommends locales && \
